@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<mavlink>
+    <include>common.xml</include>
+    <messages>
+	<message id = "227" name="TR_MONITOR">
+		<description>narma_tiltrotor_monitor_message</description>
+		<field type = "uint64_t" name="timestamp">Timestamp in milliseconds since system boot</field>
+		<field type = "uint64_t" name="time_start_usec">start time, unit usec.</field>
+		<field type = "float" name = "xcol"></field>
+		<field type = "float" name = "xlat"></field>
+		<field type = "float" name = "xlon"></field>
+		<field type = "float" name = "xpd"></field>
+		<field type = "float" name = "tilt_cmd"></field>
+		<field type = "float" name = "tilt_sense"></field>
+		<field type = "float" name = "flapr_deg"></field>
+		<field type = "float" name = "flapl_deg"></field>
+		<field type = "float" name = "elev_deg"></field>
+		<field type = "float" name = "xlat_sp"></field>
+		<field type = "float" name = "xlon_sp"></field>
+		<field type = "float" name = "yaw_sp"></field>
+		<field type = "float" name = "test_1"></field>
+		<field type = "float" name = "test_2"></field>
+		<field type = "float" name = "test_3"></field>	
+		<field type = "uint16_t" name="seq_id">can not cheat any more.</field>
+	</message>
+	<message id = "228" name="TR_MISSON">
+		<description>narma_tiltrotor_monitor_message</description>
+		<field type = "uint64_t" name="timestamp">Timestamp in milliseconds since system boot</field>
+		<field type = "uint64_t" name="time_start_usec">start time, unit usec.</field>
+		<field type = "float" name = "mission_1"></field>
+		<field type = "float" name = "mission_2"></field>
+		<field type = "float" name = "mission_3"></field>
+		<field type = "float" name = "mission_4"></field>
+		<field type = "uint16_t" name="seq_id">can not cheat any more.</field>
+	</message>
+	<message id = "229" name="TR_HEALTH">
+		<description>narma_tiltrotor_monitor_message</description>
+		<field type = "uint64_t" name="timestamp">Timestamp in milliseconds since system boot</field>
+		<field type = "uint64_t" name="time_start_usec">start time, unit usec.</field>
+		<field type = "float" name = "right_status"></field>
+		<field type = "float" name = "left_status"></field>
+		<field type = "float" name = "fault_err"></field>
+		<field type = "float" name = "fault_crit"></field>
+		<field type = "uint16_t" name="seq_id">can not cheat any more.</field>
+	</message>
+    </messages>
+</mavlink>
