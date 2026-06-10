@@ -2420,6 +2420,8 @@ typedef enum MAG_CAL_STATUS
 
 // base include
 #include "../minimal/minimal.h"
+#include "../swarm/swarm.h"
+#include "../narma_tr/narma_tr.h"
 
 #undef MAVLINK_THIS_XML_IDX
 #define MAVLINK_THIS_XML_IDX 1
