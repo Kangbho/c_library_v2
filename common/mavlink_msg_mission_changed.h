@@ -88,6 +88,51 @@ static inline uint16_t mavlink_msg_mission_changed_pack(uint8_t system_id, uint8
 }
 
 /**
+ * @brief Pack a mission_changed message
+ * @param system_id ID of this system
+ * @param component_id ID of this component (e.g. 200 for IMU)
+ * @param status MAVLink status structure
+ * @param msg The MAVLink message to compress the data into
+ *
+ * @param start_index  Start index for partial mission change (-1 for all items).
+ * @param end_index  End index of a partial mission change. -1 is a synonym for the last mission item (i.e. selects all items from start_index). Ignore field if start_index=-1.
+ * @param origin_sysid  System ID of the author of the new mission.
+ * @param origin_compid  Compnent ID of the author of the new mission.
+ * @param mission_type  Mission type.
+ * @return length of the message in bytes (excluding serial stream start sign)
+ */
+static inline uint16_t mavlink_msg_mission_changed_pack_status(uint8_t system_id, uint8_t component_id, mavlink_status_t *_status, mavlink_message_t* msg,
+                               int16_t start_index, int16_t end_index, uint8_t origin_sysid, uint8_t origin_compid, uint8_t mission_type)
+{
+#if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
+    char buf[MAVLINK_MSG_ID_MISSION_CHANGED_LEN];
+    _mav_put_int16_t(buf, 0, start_index);
+    _mav_put_int16_t(buf, 2, end_index);
+    _mav_put_uint8_t(buf, 4, origin_sysid);
+    _mav_put_uint8_t(buf, 5, origin_compid);
+    _mav_put_uint8_t(buf, 6, mission_type);
+
+        memcpy(_MAV_PAYLOAD_NON_CONST(msg), buf, MAVLINK_MSG_ID_MISSION_CHANGED_LEN);
+#else
+    mavlink_mission_changed_t packet;
+    packet.start_index = start_index;
+    packet.end_index = end_index;
+    packet.origin_sysid = origin_sysid;
+    packet.origin_compid = origin_compid;
+    packet.mission_type = mission_type;
+
+        memcpy(_MAV_PAYLOAD_NON_CONST(msg), &packet, MAVLINK_MSG_ID_MISSION_CHANGED_LEN);
+#endif
+
+    msg->msgid = MAVLINK_MSG_ID_MISSION_CHANGED;
+#if MAVLINK_CRC_EXTRA
+    return mavlink_finalize_message_buffer(msg, system_id, component_id, _status, MAVLINK_MSG_ID_MISSION_CHANGED_MIN_LEN, MAVLINK_MSG_ID_MISSION_CHANGED_LEN, MAVLINK_MSG_ID_MISSION_CHANGED_CRC);
+#else
+    return mavlink_finalize_message_buffer(msg, system_id, component_id, _status, MAVLINK_MSG_ID_MISSION_CHANGED_MIN_LEN, MAVLINK_MSG_ID_MISSION_CHANGED_LEN);
+#endif
+}
+
+/**
  * @brief Pack a mission_changed message on a channel
  * @param system_id ID of this system
  * @param component_id ID of this component (e.g. 200 for IMU)
@@ -156,6 +201,20 @@ static inline uint16_t mavlink_msg_mission_changed_encode_chan(uint8_t system_id
 }
 
 /**
+ * @brief Encode a mission_changed struct with provided status structure
+ *
+ * @param system_id ID of this system
+ * @param component_id ID of this component (e.g. 200 for IMU)
+ * @param status MAVLink status structure
+ * @param msg The MAVLink message to compress the data into
+ * @param mission_changed C-struct to read the message contents from
+ */
+static inline uint16_t mavlink_msg_mission_changed_encode_status(uint8_t system_id, uint8_t component_id, mavlink_status_t* _status, mavlink_message_t* msg, const mavlink_mission_changed_t* mission_changed)
+{
+    return mavlink_msg_mission_changed_pack_status(system_id, component_id, _status, msg,  mission_changed->start_index, mission_changed->end_index, mission_changed->origin_sysid, mission_changed->origin_compid, mission_changed->mission_type);
+}
+
+/**
  * @brief Send a mission_changed message
  * @param chan MAVLink channel to send the message
  *
@@ -206,7 +265,7 @@ static inline void mavlink_msg_mission_changed_send_struct(mavlink_channel_t cha
 
 #if MAVLINK_MSG_ID_MISSION_CHANGED_LEN <= MAVLINK_MAX_PAYLOAD_LEN
 /*
-  This varient of _send() can be used to save stack space by re-using
+  This variant of _send() can be used to save stack space by re-using
   memory from the receive buffer.  The caller provides a
   mavlink_message_t which is the size of a full mavlink message. This
   is usually the receive buffer for the channel, and allows a reply to an

@@ -166,6 +166,90 @@ static inline uint16_t mavlink_msg_tr_monitor_pack(uint8_t system_id, uint8_t co
 }
 
 /**
+ * @brief Pack a tr_monitor message
+ * @param system_id ID of this system
+ * @param component_id ID of this component (e.g. 200 for IMU)
+ * @param status MAVLink status structure
+ * @param msg The MAVLink message to compress the data into
+ *
+ * @param timestamp  Timestamp in milliseconds since system boot
+ * @param time_start_usec  start time, unit usec.
+ * @param xcol  
+ * @param xlat  
+ * @param xlon  
+ * @param xpd  
+ * @param tilt_cmd  
+ * @param tilt_sense  
+ * @param flapr_deg  
+ * @param flapl_deg  
+ * @param elev_deg  
+ * @param xlat_sp  
+ * @param xlon_sp  
+ * @param yaw_sp  
+ * @param test_1  
+ * @param test_2  
+ * @param test_3  
+ * @param seq_id  can not cheat any more.
+ * @return length of the message in bytes (excluding serial stream start sign)
+ */
+static inline uint16_t mavlink_msg_tr_monitor_pack_status(uint8_t system_id, uint8_t component_id, mavlink_status_t *_status, mavlink_message_t* msg,
+                               uint64_t timestamp, uint64_t time_start_usec, float xcol, float xlat, float xlon, float xpd, float tilt_cmd, float tilt_sense, float flapr_deg, float flapl_deg, float elev_deg, float xlat_sp, float xlon_sp, float yaw_sp, float test_1, float test_2, float test_3, uint16_t seq_id)
+{
+#if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
+    char buf[MAVLINK_MSG_ID_TR_MONITOR_LEN];
+    _mav_put_uint64_t(buf, 0, timestamp);
+    _mav_put_uint64_t(buf, 8, time_start_usec);
+    _mav_put_float(buf, 16, xcol);
+    _mav_put_float(buf, 20, xlat);
+    _mav_put_float(buf, 24, xlon);
+    _mav_put_float(buf, 28, xpd);
+    _mav_put_float(buf, 32, tilt_cmd);
+    _mav_put_float(buf, 36, tilt_sense);
+    _mav_put_float(buf, 40, flapr_deg);
+    _mav_put_float(buf, 44, flapl_deg);
+    _mav_put_float(buf, 48, elev_deg);
+    _mav_put_float(buf, 52, xlat_sp);
+    _mav_put_float(buf, 56, xlon_sp);
+    _mav_put_float(buf, 60, yaw_sp);
+    _mav_put_float(buf, 64, test_1);
+    _mav_put_float(buf, 68, test_2);
+    _mav_put_float(buf, 72, test_3);
+    _mav_put_uint16_t(buf, 76, seq_id);
+
+        memcpy(_MAV_PAYLOAD_NON_CONST(msg), buf, MAVLINK_MSG_ID_TR_MONITOR_LEN);
+#else
+    mavlink_tr_monitor_t packet;
+    packet.timestamp = timestamp;
+    packet.time_start_usec = time_start_usec;
+    packet.xcol = xcol;
+    packet.xlat = xlat;
+    packet.xlon = xlon;
+    packet.xpd = xpd;
+    packet.tilt_cmd = tilt_cmd;
+    packet.tilt_sense = tilt_sense;
+    packet.flapr_deg = flapr_deg;
+    packet.flapl_deg = flapl_deg;
+    packet.elev_deg = elev_deg;
+    packet.xlat_sp = xlat_sp;
+    packet.xlon_sp = xlon_sp;
+    packet.yaw_sp = yaw_sp;
+    packet.test_1 = test_1;
+    packet.test_2 = test_2;
+    packet.test_3 = test_3;
+    packet.seq_id = seq_id;
+
+        memcpy(_MAV_PAYLOAD_NON_CONST(msg), &packet, MAVLINK_MSG_ID_TR_MONITOR_LEN);
+#endif
+
+    msg->msgid = MAVLINK_MSG_ID_TR_MONITOR;
+#if MAVLINK_CRC_EXTRA
+    return mavlink_finalize_message_buffer(msg, system_id, component_id, _status, MAVLINK_MSG_ID_TR_MONITOR_MIN_LEN, MAVLINK_MSG_ID_TR_MONITOR_LEN, MAVLINK_MSG_ID_TR_MONITOR_CRC);
+#else
+    return mavlink_finalize_message_buffer(msg, system_id, component_id, _status, MAVLINK_MSG_ID_TR_MONITOR_MIN_LEN, MAVLINK_MSG_ID_TR_MONITOR_LEN);
+#endif
+}
+
+/**
  * @brief Pack a tr_monitor message on a channel
  * @param system_id ID of this system
  * @param component_id ID of this component (e.g. 200 for IMU)
@@ -273,6 +357,20 @@ static inline uint16_t mavlink_msg_tr_monitor_encode_chan(uint8_t system_id, uin
 }
 
 /**
+ * @brief Encode a tr_monitor struct with provided status structure
+ *
+ * @param system_id ID of this system
+ * @param component_id ID of this component (e.g. 200 for IMU)
+ * @param status MAVLink status structure
+ * @param msg The MAVLink message to compress the data into
+ * @param tr_monitor C-struct to read the message contents from
+ */
+static inline uint16_t mavlink_msg_tr_monitor_encode_status(uint8_t system_id, uint8_t component_id, mavlink_status_t* _status, mavlink_message_t* msg, const mavlink_tr_monitor_t* tr_monitor)
+{
+    return mavlink_msg_tr_monitor_pack_status(system_id, component_id, _status, msg,  tr_monitor->timestamp, tr_monitor->time_start_usec, tr_monitor->xcol, tr_monitor->xlat, tr_monitor->xlon, tr_monitor->xpd, tr_monitor->tilt_cmd, tr_monitor->tilt_sense, tr_monitor->flapr_deg, tr_monitor->flapl_deg, tr_monitor->elev_deg, tr_monitor->xlat_sp, tr_monitor->xlon_sp, tr_monitor->yaw_sp, tr_monitor->test_1, tr_monitor->test_2, tr_monitor->test_3, tr_monitor->seq_id);
+}
+
+/**
  * @brief Send a tr_monitor message
  * @param chan MAVLink channel to send the message
  *
@@ -362,7 +460,7 @@ static inline void mavlink_msg_tr_monitor_send_struct(mavlink_channel_t chan, co
 
 #if MAVLINK_MSG_ID_TR_MONITOR_LEN <= MAVLINK_MAX_PAYLOAD_LEN
 /*
-  This varient of _send() can be used to save stack space by re-using
+  This variant of _send() can be used to save stack space by re-using
   memory from the receive buffer.  The caller provides a
   mavlink_message_t which is the size of a full mavlink message. This
   is usually the receive buffer for the channel, and allows a reply to an
